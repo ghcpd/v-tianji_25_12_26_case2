@@ -1,0 +1,188 @@
+User: Prompt
+
+You are reviewing an existing frontend Todo application codebase as a project maintainer who wants to make the repository more welcoming to contributors.
+
+Please review the codebase and identify improvement opportunities that should be labeled as either Good First Issue or Help Wanted.
+
+Title
+
+Frontend Todo Application – Good First Issue & Help Wanted Identification
+
+Description
+
+This task evaluates the model’s ability to correctly distinguish and classify contributor-facing tasks into:
+
+Good First Issue:
+Small, low-risk, well-scoped improvements suitable for first-time contributors with minimal project context.
+
+Help Wanted:
+Moderately complex or cross-cutting tasks where maintainers would benefit from additional contributor help, even if the task requires more context or coordination.
+
+The model should demonstrate maintainer-level judgment by selecting tasks with appropriate scope, risk, and clarity, and by avoiding mislabeling complex or ambiguous work as beginner-friendly.
+
+GitHub Copilot: Quick check: I'll read the README, inspect package.json, and search the codebase for TODO/FIXME/console.log and missing tests to find concrete issues and candidate labels. I'll fetch those files now.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/package.json)
+
+Searching the codebase for TODO/FIXME/console.log and loose "any" usages to find concrete tasks.
+
+Searched for regex `TODO|FIXME|console\.log|\bas any\b` (`**/src/**`), 6 results
+
+Now I'll check for test-related files and CI configurations (no tests/CI likely). I'll search package.json scripts already—no test script. I'll look for .github or CI files.
+
+Searched for files matching `**/*.{test,spec}.{ts,tsx,js,jsx}`, no matches
+
+Searched for files matching `**/.github/**`, no matches
+
+I'll open `AccessibilityFeatures.tsx`, `TaskItem.tsx`, and `TaskForm.tsx` to identify specific accessibility or code-quality improvements.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/AccessibilityFeatures.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskItem.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskForm.tsx)
+
+I'll open `App.tsx` to inspect the `Task` type and overall app structure to find other improvement opportunities (types, persistence, linting, code comments).
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/App.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/persistence.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/tsconfig.json)
+
+Searched for regex `eslint-disable|// eslint|TODO:|FIXME:` (`**/src/**`), no results
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/hooks/useKeyboardShortcuts.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/ResponsiveDesign.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/ThemeToggle.tsx)
+
+## Frontend Todo — Good First Issue & Help Wanted identification ✅
+
+Brief summary: I reviewed the repository and identified clear, actionable contributor tasks grouped into **Good First Issue** (small, well-scoped) and **Help Wanted** (larger / cross‑cutting). Each item includes why it matters, what to do, where to change, and acceptance criteria.
+
+---
+
+## Good First Issue (ideal for first-time contributors) 🟢
+
+1. Add `CONTRIBUTING.md` and PR template  
+   - Why: Low entry barrier; improves contribution flow.  
+   - What to do: Add `CONTRIBUTING.md` (how to run, branch/PR style, local dev steps) + `.github/PULL_REQUEST_TEMPLATE.md`.  
+   - Files: add new `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`.  
+   - Acceptance: README links to `CONTRIBUTING.md`; PR template present and shows when opening PRs.  
+   - Estimated: 30–60 min
+
+2. Add `CODE_OF_CONDUCT.md` (Contributor Covenant)  
+   - Why: Signals a welcoming project.  
+   - What to do: Add `CODE_OF_CONDUCT.md` and link from `CONTRIBUTING.md`.  
+   - Files: new `CODE_OF_CONDUCT.md`.  
+   - Acceptance: File added + mention in `CONTRIBUTING.md`.  
+   - Estimated: 15–30 min
+
+3. Replace a few `as any` casts with proper types (small type cleanup) — example locations  
+   - Why: Improves type-safety and code readability. Good, isolated change.  
+   - What to do: Fix `as any` in:
+     - TaskCategories.tsx
+     - TaskDependencies.tsx
+     - TaskTagsIntegration.tsx
+     - TaskFiltersPreset.tsx
+   - Acceptance: No `as any` remains in those files; TypeScript compiles; unit behavior unchanged.  
+   - Estimated: 30–90 min
+
+4. Add accessible labels to `TaskItem` controls  
+   - Why: Small accessibility improvement (forms and selects currently unlabeled).  
+   - What to do: Add `aria-label` or visually hidden `<label>` for status/priority `select`s and `Edit`/`Delete` buttons; ensure focus styles.  
+   - Files: TaskItem.tsx, TaskItem.css (if needed).  
+   - Acceptance: Controls reachable by screen readers; axe-core basic checks pass locally.  
+   - Estimated: 30–60 min
+
+5. Persist theme selection (ThemeToggle)  
+   - Why: Simple UX polish; state currently not persisted.  
+   - What to do: Save theme to `localStorage` and restore on mount.  
+   - Files: ThemeToggle.tsx  
+   - Acceptance: Theme preference persists across reloads.  
+   - Estimated: 20–45 min
+
+6. Add a unit test for `TaskForm` (once test runner is available) — beginner-friendly test creation  
+   - Why: Introduces contributor to testing in repo via a focused component test.  
+   - Files: new `src/components/__tests__/TaskForm.test.tsx`  
+   - Acceptance: Test renders, fills title, submits, asserts callback called.  
+   - Estimated: 30–60 min (once test infra present)
+
+---
+
+## Help Wanted (larger / cross-cutting tasks) 🟡
+
+1. Add a test runner + example tests (Vitest + React Testing Library) and `npm test` script  
+   - Why: Enables contributors to add unit tests; currently no tests or test scripts.  
+   - What to do: Add devDeps, `vitest` config, sample tests for `TaskForm` and `TaskItem`; update package.json scripts.  
+   - Files: package.json, `vitest.config.ts` (or `tsconfig` updates), `src/**/*.test.tsx`.  
+   - Acceptance: `npm test` runs and passes locally; example tests included.  
+   - Estimated: 2–4 hours
+
+2. Add CI workflow (GitHub Actions) — lint + tests + build  
+   - Why: Prevent regressions and make contribution feedback fast.  
+   - What to do: Create `.github/workflows/ci.yml` to run install, lint, build, tests on PRs.  
+   - Files: `.github/workflows/ci.yml`  
+   - Acceptance: Workflow triggers on PRs and runs lint + test + build successfully.  
+   - Estimated: 1–3 hours
+
+3. Add automated accessibility checks in CI (axe / jest-axe or pa11y)  
+   - Why: Improves product quality; catches regressions.  
+   - What to do: Add basic axe accessibility tests for critical pages/components and run in CI.  
+   - Files: `tests/accessibility` or unit test additions + CI update.  
+   - Acceptance: CI runs axe checks; baseline accessibility passes or documents known exceptions.  
+   - Estimated: 2–4 hours
+
+4. Add end-to-end tests (Playwright or Cypress) for core flows (create task, edit, export/import)  
+   - Why: Covers end-to-end regressions; good for Contributors to verify features.  
+   - Files: `e2e/` tests + CI job.  
+   - Acceptance: E2E runs in CI for core flows without flaky failures.  
+   - Estimated: 4–8 hours
+
+5. Improve `useKeyboardShortcuts` (support modifiers combos, configurable mapping, unit tests)  
+   - Why: Cross-cutting improvement affecting UX and testability.  
+   - What to do: Extend hook API; add unit tests; update docs/README.  
+   - Files: useKeyboardShortcuts.ts, tests, README docs.  
+   - Acceptance: New API documented + tests + no regression in current shortcuts.  
+   - Estimated: 3–6 hours
+
+6. Add Storybook or component docs site for UI components  
+   - Why: Helps contributors visualize components and develop in isolation.  
+   - What to do: Add Storybook + a few component stories (TaskItem, TaskForm, ThemeToggle).  
+   - Files: `.storybook/*`, `src/components/*.stories.*`  
+   - Acceptance: Storybook runs locally and displays component stories.  
+   - Estimated: 4–8 hours
+
+7. Improve import/export robustness & add unit tests (CSV edge cases)  
+   - Why: Import/export touches data integrity and may cause user data loss.  
+   - What to do: Add validation, duplicate ID handling tests, and error messages.  
+   - Files: import.ts, export.ts, tests.  
+   - Acceptance: Import handles malformed files gracefully; tests added.  
+   - Estimated: 2–5 hours
+
+---
+
+## Suggested labels & priority (recommended)
+- Good First Issue: label `good first issue` ✅
+- Help Wanted: label `help wanted` / `help wanted` + `difficulty: medium` 🔶
+- Add `good first issue` to the CONTRIBUTING.md checklist for newcomers.
+
+---
+
+## Quick PR checklist for contributors (copy into `CONTRIBUTING.md`)
+1. Run `npm install` and `npm run dev` (or `npm test` when applicable)  
+2. Add tests for any functional change (unit for small; E2E for flows)  
+3. Include updated docs/README if behavior changes  
+4. Mention issue number and testing steps in PR description
+
+---
+
+## Next steps I can take for you 🔧
+- I can open PRs for any of the **Good First Issue** items (pick one or more).  
+- I can scaffold test setup + a sample test (Vitest + RTL) and add CI workflow.
+
+Tell me which item(s) you'd like implemented first and I’ll create the PR(s).
