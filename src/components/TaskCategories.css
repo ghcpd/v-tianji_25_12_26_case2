@@ -1,0 +1,25 @@
+.task-categories {
+  margin-bottom: 1rem;
+}
+
+.task-categories h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1em;
+}
+
+.task-categories-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.task-categories-list button {
+  padding: 0.5rem 1rem;
+  font-size: 0.9em;
+}
+
+.task-categories-list button.active {
+  background-color: #646cff;
+  border-color: #646cff;
+}
+

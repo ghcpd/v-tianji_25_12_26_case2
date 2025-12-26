@@ -1,0 +1,61 @@
+.task-filters-preset {
+  margin-bottom: 1rem;
+}
+
+.presets-list {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.preset-button {
+  padding: 0.5rem 1rem;
+  font-size: 0.9em;
+}
+
+.create-preset-button {
+  padding: 0.5rem 1rem;
+  font-size: 0.9em;
+  background-color: #646cff;
+  border-color: #646cff;
+}
+
+.preset-creator {
+  padding: 1rem;
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.preset-creator input {
+  padding: 0.5rem;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background-color: #1a1a1a;
+  color: inherit;
+  font-family: inherit;
+}
+
+.preset-filters {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.preset-filters select {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background-color: #1a1a1a;
+  color: inherit;
+  font-family: inherit;
+}
+
+.preset-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+

@@ -1,0 +1,37 @@
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  z-index: 1000;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  color: #213547;
+  background-color: #ffffff;
+}
+
+[data-theme='light'] a:hover {
+  color: #747bff;
+}
+
+[data-theme='light'] button {
+  background-color: #f9f9f9;
+}
+
+[data-theme='light'] .task-item,
+[data-theme='light'] .task-form,
+[data-theme='light'] .statistics {
+  background-color: #f5f5f5;
+  border-color: #ddd;
+}
+
+[data-theme='light'] .task-item-description,
+[data-theme='light'] .statistic-label {
+  color: #666;
+}
+

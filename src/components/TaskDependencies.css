@@ -1,0 +1,44 @@
+.task-dependencies {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #444;
+}
+
+.task-dependencies h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9em;
+}
+
+.task-dependencies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.task-dependency-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.task-dependency-item button {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8em;
+}
+
+.task-dependencies-add {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background-color: #2a2a2a;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.9em;
+}
+

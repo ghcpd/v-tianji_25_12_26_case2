@@ -1,0 +1,15 @@
+.task-filter {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.task-filter button {
+  flex: 1;
+}
+
+.task-filter button.active {
+  background-color: #646cff;
+  border-color: #646cff;
+}
+

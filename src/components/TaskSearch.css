@@ -1,0 +1,14 @@
+.task-search {
+  margin-bottom: 1rem;
+}
+
+.task-search-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background-color: #2a2a2a;
+  color: inherit;
+  font-family: inherit;
+}
+

@@ -1,0 +1,9 @@
+.accessibility-wrapper {
+  outline: none;
+}
+
+.accessibility-wrapper:focus-visible {
+  outline: 2px solid #646cff;
+  outline-offset: 2px;
+}
+

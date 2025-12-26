@@ -1,0 +1,19 @@
+.drag-drop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.drag-drop-item {
+  cursor: move;
+  transition: opacity 0.2s;
+}
+
+.drag-drop-item.dragging {
+  opacity: 0.5;
+}
+
+.drag-drop-item.drag-over {
+  border-top: 2px solid #646cff;
+}
+

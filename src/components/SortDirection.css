@@ -1,0 +1,12 @@
+.sort-direction {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sort-direction-button {
+  padding: 0.5rem;
+  min-width: 2.5rem;
+  font-size: 1.2em;
+  line-height: 1;
+}
+

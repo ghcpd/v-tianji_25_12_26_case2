@@ -1,0 +1,12 @@
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.task-list-empty {
+  text-align: center;
+  padding: 3rem;
+  color: #888;
+}
+

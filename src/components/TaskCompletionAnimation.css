@@ -1,0 +1,21 @@
+.task-completion-wrapper {
+  transition: all 0.3s ease;
+}
+
+.task-completion-wrapper.animate {
+  animation: completeTask 0.6s ease-in-out;
+}
+
+@keyframes completeTask {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+    background-color: rgba(76, 175, 80, 0.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+

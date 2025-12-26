@@ -1,0 +1,43 @@
+.task-history {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #444;
+}
+
+.task-history h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9em;
+}
+
+.task-history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  font-size: 0.85em;
+}
+
+.task-history-action {
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.task-history-time {
+  color: #888;
+  font-size: 0.9em;
+}
+
+.task-history-change {
+  color: #aaa;
+  font-size: 0.9em;
+}
+
