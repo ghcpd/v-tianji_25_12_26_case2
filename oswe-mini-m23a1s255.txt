@@ -1,0 +1,234 @@
+User: Prompt
+
+You are reviewing an existing frontend Todo application codebase as a project maintainer who wants to make the repository more welcoming to contributors.
+
+Please review the codebase and identify improvement opportunities that should be labeled as either Good First Issue or Help Wanted.
+
+Title
+
+Frontend Todo Application – Good First Issue & Help Wanted Identification
+
+Description
+
+This task evaluates the model’s ability to correctly distinguish and classify contributor-facing tasks into:
+
+Good First Issue:
+Small, low-risk, well-scoped improvements suitable for first-time contributors with minimal project context.
+
+Help Wanted:
+Moderately complex or cross-cutting tasks where maintainers would benefit from additional contributor help, even if the task requires more context or coordination.
+
+The model should demonstrate maintainer-level judgment by selecting tasks with appropriate scope, risk, and clarity, and by avoiding mislabeling complex or ambiguous work as beginner-friendly.
+
+GitHub Copilot: Next action: I'll scan the repo's README, build config, and the main UI components (`App.tsx`, `TaskList.tsx`, `TaskItem.tsx`) to find concrete, contributor-friendly issues and higher-effort tasks. I'll fetch those files now.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/App.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskList.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskItem.tsx)
+
+Finding: I see likely data-serialization (Date) and accessibility gaps that could block contributors; I'll inspect the keyboard-shortcuts hook, persistence, import/export, and the task form to produce concrete, labeled issues. I'll fetch those files now.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/hooks/useKeyboardShortcuts.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/persistence.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/import.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/export.ts)
+
+Next action: I'll search the repo for testing, CI, and contributor docs to confirm what's missing (tests, CI workflows, contribution files, and eslint/format configs).
+
+Searched for text `vitest|jest|cypress|playwright|github/workflows|CONTRIBUTING|CODE_OF_CONDUCT|\.eslintrc|prettier|test\":`, 1 result
+
+I'll open the ESLint configuration to check current linting rules and contributor friction.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/.eslintrc.cjs)
+
+Next action: I'll open `TaskForm.tsx` to confirm accessibility and validation gaps for small contributor tasks.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskForm.tsx)
+
+Next action: I'll search the codebase for TODOs, FIXME, or console.error usages to highlight easy fixes and potential runtime issues.
+
+Searched for regex `TODO|FIXME|console\.error|aria-|role=|accept=\.csv|accept=\.json` (`**/src/**`), 11 results
+
+## Frontend Todo — recommended contributor issues (maintainer review) ✅
+
+Summary — quick take
+- The app is well-structured and **ready for contributors**, but missing several contributor-facing docs, tests, CI, and a few small accessibility/data-robustness fixes.  
+- I categorized concrete, reviewable tasks into **Good First Issue** (small, low-risk) and **Help Wanted** (moderate / cross-cutting). Each item includes why, where to change, acceptance criteria, and an estimated effort.
+
+Pick one and I can open issues + starter PRs. Which should I create first?
+
+---
+
+## Good First Issue (easy, low-risk — great for first-time contributors) ⭐
+
+1) Add CONTRIBUTING.md (onboarding + local dev)
+- Why: No contributor guide in repo root — new contributors lack setup/pr workflow.
+- Where: new `CONTRIBUTING.md`
+- Acceptance criteria:
+  - Quick setup (install, dev, build)
+  - Branch / PR naming & review expectations
+  - How to run linter and where to add tests
+  - How to file a good bug/feature issue
+- Estimate: 30–60 min
+- Labels: good first issue, documentation
+
+2) Add ISSUE + PR templates (GitHub)  
+- Why: Repo lacks `.github` templates → inconsistent issues/PRs.
+- Where: `.github/ISSUE_TEMPLATE/*.md`, `.github/PULL_REQUEST_TEMPLATE.md`
+- Acceptance criteria: bug/feature templates with reproduction, expected behavior, steps to test; PR template with testing checklist.
+- Estimate: 30–60 min
+- Labels: good first issue, documentation
+
+3) Fix small accessibility gaps in `TaskItem` (labels & keyboard focus)
+- Why: `TaskItem` edit inputs and action buttons lack accessible names/keyboard affordances.
+- Files: TaskItem.tsx
+- Suggested changes (small): add `aria-label` to Edit/Delete, add visible labels (or `sr-only`) for edit inputs/selects, ensure edit "Save" is reachable by keyboard.
+- Acceptance criteria:
+  - Buttons have accessible names (automated axe scan passes that rule)
+  - Manual keyboard test: can open edit and save via keyboard-only
+  - Unit test validating presence of aria-labels
+- Estimate: 1–2 hours
+- Labels: good first issue, accessibility
+
+4) Add a unit test for `parseCSVLine` (pure function)
+- Why: Pure utilities are ideal first tests and guard CSV parsing logic.
+- Files: import.ts
+- Acceptance criteria:
+  - Add a test file that covers quoted values, escaped quotes, and commas inside quotes
+  - Tests run in CI (once test runner exists) or locally via `npm run test`
+- Estimate: 45–90 minutes (once test runner available)
+- Labels: good first issue, tests
+
+5) Improve user-facing error messaging for failed import (UI)
+- Why: `import` errors are logged to console only — new users won't see failures.
+- Files: import.ts, App.tsx
+- Suggested small fix: surface import errors via an inline toast/alert (component can be minimal).
+- Acceptance criteria:
+  - Import invalid JSON/CSV shows an accessible error banner
+  - Unit or integration test verifying the UI message appears
+- Estimate: 1–3 hours
+- Labels: good first issue, ux
+
+6) Add CONTRIBUTING short section to README.md
+- Why: Quick win: visible from project page.
+- Files: README.md
+- Acceptance criteria: single-paragraph "how to contribute" with link to `CONTRIBUTING.md`
+- Estimate: 15–30 minutes
+- Labels: good first issue, documentation
+
+---
+
+## Help Wanted (moderate effort, cross-cutting, high-value) 🛠️
+
+1) Add automated CI (GitHub Actions) — lint, typecheck, build, preview
+- Why: No workflows detected; CI increases contributor confidence.
+- What to include:
+  - `lint` (ESLint), `type-check` (tsc), `build` (vite), and `preview` smoke check
+  - Run on PR and main
+- Acceptance criteria:
+  - PR shows passing checks for lint + typecheck + build
+  - Example workflow file: `.github/workflows/ci.yml`
+- Estimate: 3–6 hours
+- Labels: help wanted, infra
+
+2) Add unit + component test setup (Vitest + React Testing Library) and seed tests
+- Why: No tests or test runner in repo.json; adding tests will enable many Good First Issues.
+- Suggested scope:
+  - Add `vitest` + `@testing-library/react` + basic config
+  - Add tests for `TaskList`, `TaskItem`, and `parseCSVLine`
+- Acceptance criteria:
+  - `npm run test` runs and existing sample tests pass
+  - Coverage check for critical UI flows (create, edit, delete)
+- Estimate: 1–2 days
+- Labels: help wanted, tests
+
+3) Robust import/export & validation (CSV/JSON) — schema + UX
+- Why: Current CSV/JSON import trusts fields and can create invalid dates/duplicate IDs; errors are console-only.
+- Tasks:
+  - Add schema validation (zod/yup) for imported tasks
+  - Normalize/validate dates (reject invalid dates)
+  - Provide user-facing import-preview and error display
+- Acceptance criteria:
+  - Malformed/invalid imports are rejected with clear messages and non-destructive behavior
+  - Unit tests for edge cases (missing columns, bad dates)
+- Estimate: 1–3 days
+- Labels: help wanted, backend-logic
+
+4) Accessibility audit + fixes (keyboard, focus management, screen-reader)
+- Why: Some components have ARIA but others (import buttons, TaskItem edit flow) need improvements and programmatic focus management.
+- Tasks:
+  - Run automated axe/core audits and fix top failures
+  - Add focus trap/announce for modal-like edit flow or toast notifications
+  - Provide per-component a11y acceptance tests
+- Acceptance criteria:
+  - No critical a11y violations on main flows (create/edit/delete, import, keyboard shortcuts)
+- Estimate: 2–4 days
+- Labels: help wanted, accessibility
+
+5) Make keyboard shortcuts configurable + add tests and docs
+- Why: `useKeyboardShortcuts` is global and brittle (hardcoded detection, missing modifiers/edge-cases).
+- Tasks:
+  - Expose a user preferences UI (or a config object)
+  - Improve matching logic (support Cmd, Ctrl, Shift, Alt; ignore when typing in inputs)
+  - Add unit + integration tests
+- Files: useKeyboardShortcuts.ts, KeyboardShortcutsHelp.tsx
+- Acceptance criteria:
+  - Shortcuts configurable and disabled while focus is in inputs
+  - Unit tests for key combinations
+- Estimate: 1–3 days
+- Labels: help wanted, feature
+
+6) Add end-to-end tests (Playwright) for core flows
+- Why: Guards regressions across browsers for critical user journeys (create, edit, import/export).
+- Acceptance criteria:
+  - E2E tests for create → edit → complete → export → import cycle
+  - Tests run in CI on PRs
+- Estimate: 2–4 days
+- Labels: help wanted, e2e
+
+---
+
+## Quick wins (30–60 minutes) ⚡
+- Add `CODE_OF_CONDUCT.md` (Contributor Covenant). — good first issue
+- Replace console.error import messages with user-visible toasts (minimal implementation). — good first issue
+- Add `test` script placeholder in package.json (e.g., "test": "vitest") and a README section describing testing expectations. — good first issue
+
+---
+
+## Risky items — do NOT label as Good First Issue
+- Reworking persistence to support remote sync / server-side — cross-cutting, design-heavy (Help Wanted).
+- Overhauling state management (introducing Redux/atom store) — large architectural change.
+- Large UI redesign or theming system migration — needs design & product input.
+
+---
+
+## Evidence & concrete pointers (where I looked)
+- Docs: README.md — missing CONTRIBUTING/CoC, no test instructions.
+- CLI/config: package.json — no `test`/CI, has `lint` script.
+- Lint config: .eslintrc.cjs — present and usable.
+- Accessibility & UI gaps found in:
+  - TaskItem.tsx — edit inputs and action buttons (missing aria-labels on some controls).
+  - TaskForm.tsx — good (has labels) — use as an accessibility example.
+- Data robustness:
+  - persistence.ts — serializes dates as strings and reparses; add validation.
+  - import.ts & export.ts — CSV/JSON handling exists but needs validation + user-facing errors.
+- Keyboard shortcuts:
+  - useKeyboardShortcuts.ts — works but brittle (modifier handling, no ignore-while-typing).
+
+---
+
+## Suggested next steps (pick one) 🔜
+1. I can open the following issues right now: `CONTRIBUTING.md`, `TaskItem a11y fixes`, `Add ISSUE/PR templates`. (I recommend starting here.)
+2. Or I can implement one small Good First Issue and open a PR (pick which).
+3. Or I can draft a CI + test-setup RFC issue (Help Wanted) with an implementation plan.
+
+Which of the above should I create first? I can open issues + add starter PRs for 1–2 Good First Issues immediately.
