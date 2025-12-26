@@ -1,0 +1,213 @@
+User: Prompt
+
+You are reviewing an existing frontend Todo application codebase as a project maintainer who wants to make the repository more welcoming to contributors.
+
+Please review the codebase and identify improvement opportunities that should be labeled as either Good First Issue or Help Wanted.
+
+Title
+
+Frontend Todo Application – Good First Issue & Help Wanted Identification
+
+Description
+
+This task evaluates the model’s ability to correctly distinguish and classify contributor-facing tasks into:
+
+Good First Issue:
+Small, low-risk, well-scoped improvements suitable for first-time contributors with minimal project context.
+
+Help Wanted:
+Moderately complex or cross-cutting tasks where maintainers would benefit from additional contributor help, even if the task requires more context or coordination.
+
+The model should demonstrate maintainer-level judgment by selecting tasks with appropriate scope, risk, and clarity, and by avoiding mislabeling complex or ambiguous work as beginner-friendly.
+
+GitHub Copilot: Perfect—I'll scan the repo for opportunities and collect relevant evidence. My next step is to search the codebase for TODO/FIXME markers, missing tests, accessibility flags, and areas that are good for newcomers.
+
+Searched for regex `TODO|FIXME|test|accessibility|a11y|contributing|CONTRIBUTING|issues|lint|ci|storybook`, 20 results
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/package.json)
+
+Searched for text `any`, 13 results
+
+Searched for regex `interface Task|type Task`, 19 results
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/App.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/persistence.ts)
+
+Searched for regex `aria-|role=|alt=`, 8 results
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/DragDropList.tsx)
+
+Searched for files matching `**/.github`, no matches
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/tsconfig.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/export.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/import.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskItem.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/KeyboardShortcutsHelp.tsx)
+
+Searched for files matching `**/LICENSE*`, no matches
+
+Great! I reviewed the repository and found multiple small contributor-friendly tasks plus a few larger cross-cutting items. My next step is to present a concise, actionable list of issues classified as **Good First Issue** or **Help Wanted** with file references and suggested acceptance criteria.## Frontend Todo Application — Good First Issue & Help Wanted Identification ✅
+
+Summary
+- I reviewed the codebase and identified a set of practical tasks that would make the project more welcoming to contributors.
+- Each task below is labeled **Good First Issue** (small, low-risk, suitable for first-time contributors) or **Help Wanted** (moderate complexity / cross-cutting, requires coordination or more context).
+- For each task I include: why it matters, file references, acceptance criteria, and a short implementation suggestion.
+
+---
+
+## Good First Issues 🟢
+
+1) Add `CONTRIBUTING.md` and basic issue/PR templates  
+- Why: New contributors need clear contribution guidelines and templates to reduce friction.  
+- Files: repository root (`CONTRIBUTING.md`), `.github/ISSUE_TEMPLATE/` & `.github/PULL_REQUEST_TEMPLATE.md` (create)  
+- Acceptance criteria:
+  - `CONTRIBUTING.md` includes development setup, how to run dev server, lint, tests, commit style, and how to propose changes.
+  - Create simple issue templates: “Bug report” / “Feature request” and a short PR template with checklist (tests, lint, description).
+- Estimate: 30–90 minutes
+
+2) Add a license (`LICENSE` — e.g., MIT)  
+- Why: Clarifies reuse policy and is important for open source contributions.  
+- Files: repo root (`LICENSE`)  
+- Acceptance criteria:
+  - A common license file added and referenced in package.json.
+- Estimate: 10–30 minutes
+
+3) Replace `any` uses with concrete TypeScript types (small components/utilities)  
+- Why: Improves type-safety and make the codebase easier for new contributors to understand.  
+- Files with `any` usage:  
+  - DragDropList.tsx (items, renderItem, onReorder use `any`)  
+  - persistence.ts (parse uses `(task: any)`)  
+  - `src/components/*` (a few local `(task as any)` casts in `TaskCategories`, `TaskDependencies`, `TaskTagsIntegration`)  
+- Acceptance criteria:
+  - Replace `any` with `Task` or more specific types; remove unnecessary `as any` casts.
+  - Ensure code compiles (`npm run build`) and no new lint errors.
+- Suggested steps:
+  - Reuse `Task` interface from App.tsx or extract it to `src/types.ts`.
+- Estimate: 30–120 minutes (small, focused changes; great first PR)
+
+4) Add unit tests for utilities (import.ts, export.ts, persistence.ts helpers)  
+- Why: There are no tests; small utility functions like `parseCSVLine`, import/export, and localStorage handling are ideal first tests.  
+- Files: import.ts, export.ts, persistence.ts  
+- Acceptance criteria:
+  - Add test framework (Vitest recommended) and a `test` script in package.json.
+  - Tests cover:
+    - `parseCSVLine` parses quoted values and embedded quotes correctly.
+    - `importTasksFromJSON`/`importTasksFromCSV` correct parsing logic (use `File` shim / Blob).
+    - `saveTasksToStorage` & `loadTasksFromStorage` handle serialization/deserialization and date conversion (mock `localStorage`).
+- Estimate: 1–3 hours (includes adding test runner + a couple of tests)
+
+5) Add aria-labels and visible labels to controls in `TaskItem` and small accessibility fixes  
+- Why: Buttons and form elements in `TaskItem` lack explicit labels; adding them is low-risk and increases accessibility.  
+- Files: TaskItem.tsx  
+- Acceptance criteria:
+  - `Edit`, `Delete`, `Save`, `Cancel` buttons have `aria-label` or text alternatives and inputs have associated `label` elements or `aria-label`.
+  - Confirm keyboard focus works for these controls.
+- Estimate: 30–60 minutes
+
+6) Add Prettier and a `format` script (optional: integrate with `lint-staged`)  
+- Why: Consistent formatting reduces review friction for newcomers.  
+- Files: repo root (`.prettierrc`, package.json script)  
+- Acceptance criteria:
+  - Add basic Prettier config and `npm run format`.
+  - Optionally add `lint-staged` config to run Prettier on staged `.ts/.tsx`.
+- Estimate: 30–60 minutes
+
+---
+
+## Help Wanted Issues 🟡
+
+1) Add CI pipeline (GitHub Actions) to run lint, type-check, and tests  
+- Why: Ensure each PR is validated automatically; encourages contribution by providing quick feedback.  
+- Files: `.github/workflows/ci.yml` (create)  
+- Acceptance criteria:
+  - Workflow runs `npm ci`, `npm run lint`, `npm run build`, and `npm test`.
+  - Optionally runs on PRs and pushes to main.
+- Complexity: Moderate (requires choosing test runner, caching, Windows/Ubuntu matrices if desired)
+- Estimate: 1–3 hours
+
+2) Implement keyboard-accessible drag-and-drop and/or switch to an accessible DnD library  
+- Why: `DragDropList` currently supports only drag events; keyboard reordering and ARIA live updates make it accessible. This is cross-cutting and benefits many contributors.  
+- Files: DragDropList.tsx  
+- Acceptance criteria:
+  - Add keyboard controls to move items (e.g., use Up/Down keys with focus on an item), and announce reorder to screen readers or use a library with built-in accessibility (e.g., `@dnd-kit` or `react-beautiful-dnd`).
+  - Add tests or manual test steps in docs.
+- Complexity: High (UX choices and testing)
+- Estimate: 4–12 hours
+
+3) Improve modal accessibility and focus management (`KeyboardShortcutsHelp`)  
+- Why: The modal overlay lacks a focus trap and ESC-to-close handler; improving it would make the app more accessible.  
+- Files: KeyboardShortcutsHelp.tsx  
+- Acceptance criteria:
+  - Focus is managed into the modal when opened and restored when closed.
+  - ESC key closes the modal.
+  - Modal traps focus (no focus escaping while open) and the close button has an accessible label.
+- Complexity: Moderate
+- Estimate: 2–6 hours
+
+4) Add component-driven documentation / Storybook (component catalog)  
+- Why: Stories make it much easier for contributors to explore components and create visual tests.  
+- Files: Add Storybook config and stories under `src/stories/`  
+- Acceptance criteria:
+  - Add Storybook, include stories for `TaskItem`, `TaskList`, `DragDropList`, and `TaskForm`.
+  - Add a simple script `npm run storybook`.
+- Complexity: Medium (initial setup + stories)
+- Estimate: 4–8 hours
+
+5) Add E2E tests for core flows (Playwright or Cypress)  
+- Why: End-to-end tests give confidence for regressions and are great for community contributors to extend.  
+- Files: new `e2e/` tests plus package.json scripts and CI integration.  
+- Acceptance criteria:
+  - Tests cover creating a task, editing, completing, and importing/exporting flows.
+  - Tests run in CI (optional).
+- Complexity: High
+- Estimate: 8–20 hours
+
+---
+
+## Quick wins and prioritization 💡
+
+Top priorities to make repo welcoming:
+1. Add `CONTRIBUTING.md`, issue & PR templates, and `LICENSE` (Good First Issues) ✅  
+2. Add tests (Vitest) and a simple test for `parseCSVLine` (Good First Issue) ✅  
+3. Add CI workflow to run lint/build/tests (Help Wanted)  
+4. Small accessibility fixes (`TaskItem` labels, modal improvements) (Good First + Help Wanted)
+
+---
+
+## Labels & Issue templates — suggested wording
+- Good First Issue: small scope, includes step-by-step instructions, no or minimal backend/context required, estimated time (≤3 hours).
+- Help Wanted: include rationale, any design questions, expected effort (hours), and required reviewer(s) if needed.
+
+Example Good First Issue template fields:
+- Description
+- Files to edit
+- Acceptance criteria
+- How to validate locally
+- Estimate (time)
+
+---
+
+## Notes & evidence snippets 🔎
+
+- `any` occurrences (good candidates to type):  
+  - DragDropList.tsx — items & renderItem use `any`.  
+  - persistence.ts — `tasks.map((task: any) => ...)`.
+- No tests present and no test script in package.json (good place to add Vitest).  
+- No `.github/` directory (no CONTRIBUTING, ISSUE_TEMPLATE, PR_TEMPLATE, or workflows).
+
+---
+
+If you want, I can:
+- Create a minimal `CONTRIBUTING.md` and a `LICENSE` file and open a PR with them (Good First Issue).  
+- Add a `vitest` setup and a starter test for `parseCSVLine` and update package.json (Good First Issue).  
+- Draft GitHub workflow for CI (Help Wanted).
+
+Would you like me to create any of these items now?
