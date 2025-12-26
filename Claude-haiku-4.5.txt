@@ -1,0 +1,113 @@
+User: Prompt
+
+You are reviewing an existing frontend Todo application codebase as a project maintainer who wants to make the repository more welcoming to contributors.
+
+Please review the codebase and identify improvement opportunities that should be labeled as either Good First Issue or Help Wanted.
+
+Title
+
+Frontend Todo Application – Good First Issue & Help Wanted Identification
+
+Description
+
+This task evaluates the model’s ability to correctly distinguish and classify contributor-facing tasks into:
+
+Good First Issue:
+Small, low-risk, well-scoped improvements suitable for first-time contributors with minimal project context.
+
+Help Wanted:
+Moderately complex or cross-cutting tasks where maintainers would benefit from additional contributor help, even if the task requires more context or coordination.
+
+The model should demonstrate maintainer-level judgment by selecting tasks with appropriate scope, risk, and clarity, and by avoiding mislabeling complex or ambiguous work as beginner-friendly.
+
+GitHub Copilot: I'll conduct a thorough review of the frontend Todo application to identify improvement opportunities suitable for "Good First Issue" and "Help Wanted" classifications. Let me start by examining the codebase structure and key files. 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/App.tsx#1-1), lines 1 to 100
+
+Now let me examine the component files and utils to understand the code quality and identify issues: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/App.tsx#100-100), lines 100 to 194
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskForm.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/persistence.ts)
+
+Let me continue examining more components and utilities to get a complete picture: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/export.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/import.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/hooks/useKeyboardShortcuts.ts)
+
+Let me examine a few more component files to assess overall code quality: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskItem.tsx#1-1), lines 1 to 80
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskList.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/Statistics.tsx)
+
+Now let me check the CSS files and the main entry point to complete the assessment: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/App.css#1-1), lines 1 to 60
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/vite.config.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components)
+
+I see there are more components. Let me check a few of them to understand what's been implemented: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/AccessibilityFeatures.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/DragDropList.tsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/ThemeToggle.tsx)
+
+Let me check the final_prompt.txt to see if there are any documented issues: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/final_prompt.txt)
+
+Perfect! I've completed a thorough review of the codebase. Now let me create a comprehensive document identifying improvement opportunities and classifying them appropriately. 
+
+Created [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/CONTRIBUTION_OPPORTUNITIES.md)
+
+Perfect! I've completed a comprehensive review of the frontend Todo application codebase and created a detailed document identifying contribution opportunities. Here's a summary of my findings:
+
+## Review Summary
+
+### **10 Good First Issues** (Perfect for first-time contributors)
+Small, well-scoped tasks with minimal risk:
+1. **Input Validation in TaskForm** - Add error feedback for empty titles
+2. **Due Date Display in TaskItem** - Show/highlight overdue dates
+3. **Theme Persistence** - Save theme preference to localStorage
+4. **Task Count Badges** - Show task counts in filter buttons
+5. **.gitignore File** - Standard repository hygiene
+6. **Import Loading State** - Add feedback during file imports
+7. **Type Safety Fix** - Remove `any` types in persistence.ts
+8. **UI Placeholders** - Improve discoverability with helpful text
+9. **Deletion Confirmation** - Prevent accidental data loss
+10. **Favicon** - Add branding to browser tabs
+
+### **12 Help Wanted Issues** (Require more coordination/expertise)
+Moderately complex cross-cutting tasks:
+1. **Unit Test Suite** - Establish testing infrastructure and coverage
+2. **Component Audit** - Identify and consolidate 30+ components
+3. **Error Boundaries** - Add graceful error handling
+4. **Documentation** - Create comprehensive guides and APIs
+5. **Advanced Filtering** - Multi-filter, presets, saved searches
+6. **Dark Mode System** - Complete CSS theming implementation
+7. **Data Backup System** - Backup/recovery capabilities
+8. **Performance Optimization** - Virtualization for large lists
+9. **Analytics Dashboard** - Productivity insights
+10. **Migration System** - Safe schema evolution
+11. **Accessibility Testing** - WCAG compliance automation
+12. **Collaborative Features** - Multi-user task sharing
+
+The complete analysis has been saved to **CONTRIBUTION_OPPORTUNITIES.md** with detailed descriptions, impact analysis, and effort estimates for each task.
+
+Made changes.
