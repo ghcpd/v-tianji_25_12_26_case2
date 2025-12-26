@@ -1,0 +1,195 @@
+User: Prompt
+
+You are reviewing an existing frontend Todo application codebase as a project maintainer who wants to make the repository more welcoming to contributors.
+
+Please review the codebase and identify improvement opportunities that should be labeled as either Good First Issue or Help Wanted.
+
+Title
+
+Frontend Todo Application – Good First Issue & Help Wanted Identification
+
+Description
+
+This task evaluates the model’s ability to correctly distinguish and classify contributor-facing tasks into:
+
+Good First Issue:
+Small, low-risk, well-scoped improvements suitable for first-time contributors with minimal project context.
+
+Help Wanted:
+Moderately complex or cross-cutting tasks where maintainers would benefit from additional contributor help, even if the task requires more context or coordination.
+
+The model should demonstrate maintainer-level judgment by selecting tasks with appropriate scope, risk, and clarity, and by avoiding mislabeling complex or ambiguous work as beginner-friendly.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/README.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/README.md#51-51), lines 51 to 77
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/App.tsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/App.tsx#51-51), lines 51 to 194
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskList.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskItem.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskForm.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/AccessibilityFeatures.tsx)
+
+Searched for text `AccessibilityFeatures`, 5 results
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskBulkActions.tsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskBulkActions.tsx#51-51), lines 51 to 99
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskDependencies.tsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskDependencies.tsx#51-51), lines 51 to 68
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskTags.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskHistory.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskTemplates.tsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskTemplates.tsx#51-51), lines 51 to 79
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskTagsIntegration.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/DragDropList.tsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskCompletionAnimation.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskFiltersPreset.tsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskFiltersPreset.tsx#51-51), lines 51 to 117
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/TaskCategories.tsx)
+
+Continue to iterate?
+[object Object]
+
+User: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/ThemeToggle.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/ResponsiveDesign.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/KeyboardShortcutsHelp.tsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/KeyboardShortcutsHelp.tsx#51-51), lines 51 to 64
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/components/SortDirection.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/export.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/import.ts#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/import.ts#51-51), lines 51 to 94
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/utils/persistence.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/src/hooks/useKeyboardShortcuts.ts)
+
+Ran terminal command: npm run lint
+
+Ran terminal command: npx eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/.eslintrc.cjs)
+
+Ran terminal command: npm run build
+
+Ran terminal command: npx tsc ; npx vite build
+
+Ran terminal command: npm install
+
+Ran terminal command: npm run build
+
+Searched for text `TODO|FIXME|XXX`, 3 results
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_26_case2/final_prompt.txt)
+
+Based on my review of the frontend Todo application codebase, I've identified several improvement opportunities that can be categorized as either **Good First Issue** or **Help Wanted**. These are based on the existing code structure, where many components have been created but not yet integrated, and there are opportunities for enhancements in functionality, accessibility, and user experience.
+
+## Good First Issue
+
+### 1. Add ARIA Labels and Basic Accessibility Improvements
+- **Description**: The application lacks proper ARIA labels, roles, and keyboard navigation support. Add accessibility attributes to form inputs, buttons, and interactive elements throughout the app.
+- **Scope**: Small changes to existing components (TaskForm, TaskItem, TaskList, etc.) to add `aria-label`, `aria-describedby`, and `role` attributes.
+- **Why Good First Issue**: Well-scoped, low-risk, requires minimal context, and directly improves usability.
+
+### 2. Add Loading States for Import/Export Operations
+- **Description**: Currently, import and export operations don't show loading indicators. Add loading spinners or disabled states during file processing.
+- **Scope**: Modify the import/export handlers in App.tsx and add loading state to the UI buttons.
+- **Why Good First Issue**: Simple state management addition, clear before/after, minimal risk.
+
+### 3. Add Error Handling for File Import Operations
+- **Description**: Import functions have basic error handling, but the UI doesn't display user-friendly error messages when imports fail.
+- **Scope**: Add error state display in the import handlers and show toast notifications or error messages.
+- **Why Good First Issue**: Straightforward error handling, builds on existing try/catch blocks.
+
+### 4. Add Confirmation Dialog for Task Deletion
+- **Description**: Tasks can be deleted immediately without confirmation, which could lead to accidental deletions.
+- **Scope**: Add a simple confirmation dialog before deleting tasks in TaskItem component.
+- **Why Good First Issue**: Small UI addition, clear user benefit, low complexity.
+
+### 5. Integrate Keyboard Shortcuts Help Component
+- **Description**: The KeyboardShortcutsHelp component exists but isn't used in the app. Add it to the header or footer.
+- **Scope**: Import and render the component in App.tsx.
+- **Why Good First Issue**: Component already built, just needs integration.
+
+## Help Wanted
+
+### 1. Implement Task Tags System
+- **Description**: Add tagging functionality to categorize tasks. The TaskTags and TaskTagsIntegration components exist but aren't integrated.
+- **Scope**: Update Task interface to include tags array, integrate components into TaskForm and TaskItem, add tag filtering.
+- **Why Help Wanted**: Requires interface changes, multiple component integrations, and filter logic updates.
+
+### 2. Implement Task Dependencies
+- **Description**: Allow tasks to have dependencies on other tasks. The TaskDependencies component exists but isn't used.
+- **Scope**: Update Task interface, integrate component into TaskItem, add dependency validation logic, update task status based on dependencies.
+- **Why Help Wanted**: Complex logic for dependency resolution, requires coordination across multiple components.
+
+### 3. Implement Bulk Actions for Tasks
+- **Description**: Add ability to select multiple tasks and perform bulk operations. The TaskBulkActions component exists but isn't integrated.
+- **Scope**: Integrate component into TaskList, add selection state management, implement bulk update/delete handlers.
+- **Why Help Wanted**: Requires state management across multiple tasks, UI coordination.
+
+### 4. Implement Drag and Drop Task Reordering
+- **Description**: Allow users to reorder tasks via drag and drop. The DragDropList component exists but isn't used.
+- **Scope**: Integrate drag-drop functionality into TaskList, add reordering logic, persist order changes.
+- **Why Help Wanted**: Involves complex drag-drop interactions, state management, and persistence.
+
+### 5. Implement Task History Tracking
+- **Description**: Track changes to tasks over time. The TaskHistory component exists but history isn't tracked.
+- **Scope**: Add history tracking to task updates, create history storage, integrate history display.
+- **Why Help Wanted**: Requires new data structures, storage considerations, and UI integration.
+
+### 6. Add Comprehensive Test Suite
+- **Description**: The application has no tests. Add unit tests for components and utilities.
+- **Scope**: Set up testing framework (Jest/Vitest), write tests for TaskForm, TaskItem, utils functions, etc.
+- **Why Help Wanted**: Requires testing framework setup, comprehensive coverage, and maintenance knowledge.
+
+### 7. Implement Dark/Light Theme Toggle
+- **Description**: Add theme switching capability. The ThemeToggle component exists but isn't used.
+- **Scope**: Integrate theme toggle, implement CSS custom properties for themes, persist theme preference.
+- **Why Help Wanted**: Requires CSS architecture changes, theme design, and persistence.
+
+### 8. Implement Task Templates
+- **Description**: Allow users to create tasks from predefined templates. The TaskTemplates component exists but isn't integrated.
+- **Scope**: Integrate into TaskForm, add template management, customize templates.
+- **Why Help Wanted**: Requires template storage, UI integration, and customization features.
+
+### 9. Implement Filter Presets
+- **Description**: Allow saving and loading filter combinations. The TaskFiltersPreset component exists but isn't used.
+- **Scope**: Integrate into filter UI, add preset storage, manage preset CRUD operations.
+- **Why Help Wanted**: Requires storage, UI state management, and filter logic integration.
+
+### 10. Improve Responsive Design
+- **Description**: The app needs better mobile/tablet layouts. The ResponsiveDesign component exists but isn't used.
+- **Scope**: Implement responsive breakpoints, mobile-optimized layouts, touch interactions.
+- **Why Help Wanted**: Requires design decisions, CSS restructuring, and cross-device testing.
